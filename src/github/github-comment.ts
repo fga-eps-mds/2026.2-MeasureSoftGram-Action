@@ -1,6 +1,6 @@
 import * as github from '@actions/github';
 
-import { CalculatedMsgram } from '../service/service';
+import { CalculatedMsgramResult } from '../service/service';
 
 interface Comment {
     user: {
@@ -10,17 +10,32 @@ interface Comment {
 }
 
 export default class GithubComment {
-    public createMessage(result: Array<CalculatedMsgram>): string {
+    public createMessage(result: CalculatedMsgramResult): string {
+        const entry = Array.isArray(result) ? result[0] : result;
+        if (!entry) {
+            throw new Error('Invalid MeasureSoftGram calculation result.');
+        }
+
+        const tsqmiItem = Array.isArray(entry.tsqmi) ? entry.tsqmi[0] : entry.tsqmi;
+        const tsqmiValue = typeof tsqmiItem?.value === 'number' ? tsqmiItem.value.toFixed(2) : 'N/A';
+
+        const characteristicsLines = (entry.characteristics ?? [])
+            .map((characteristic) => {
+                const label = characteristic.key ?? `characteristic_${characteristic.characteristic_id ?? characteristic.id ?? 'unknown'}`;
+                return `* **${label}**: ${characteristic.value.toFixed(2)}`;
+            })
+            .join('\n');
+
         const message = `
       ## MeasureSoftGram Analysis Results
   
       ### TSQMI Values
   
-      ${result[0].tsqmi[0].value.toFixed(2)}
+      ${tsqmiValue}
   
       ### Characteristics Values
   
-      ${result[0].characteristics.map((characteristic) => `* **${characteristic.key}**: ${characteristic.value.toFixed(2)}`).join('\n')}
+      ${characteristicsLines}
   
       ###`.trim().replace(/^\s+/gm, '');
 

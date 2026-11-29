@@ -1,5 +1,5 @@
 import axios, { AxiosRequestConfig, AxiosResponse, AxiosError } from "axios";
-import { CalculatedMsgram } from "./service";
+import { CalculatedMsgramResult } from "./service";
 
 export interface Organization {
   id: number;
@@ -182,7 +182,7 @@ export class RequestService {
     return response?.data?.data;
   }
 
-  public async calculateMathModel(metrics: object, orgId: number, productId: number, repoId: number): Promise<CalculatedMsgram[]> {
+  public async calculateMathModel(metrics: object, orgId: number, productId: number, repoId: number): Promise<CalculatedMsgramResult> {
     const url = `${this.baseUrl}organizations/${orgId}/products/${productId}/repositories/${repoId}/calculate/math-model/`;
     const response = await this.makeRequest('post', url, metrics);
     if (response?.status == 201 && response.data) {
