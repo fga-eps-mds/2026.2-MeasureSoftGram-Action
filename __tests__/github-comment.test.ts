@@ -35,9 +35,53 @@ describe('Create message Tests', () => {
     
         expect(result).toContain('## MeasureSoftGram Analysis Results');
         expect(result).toContain('### TSQMI Values');
-        expect(result).toContain(mockData.tsqmi[0].value.toFixed(2));
+        expect(result).toContain('30.00');
         expect(result).toContain('### Characteristics Values');
         expect(result).toContain(`* **${mockData.characteristics[0].key}**: ${mockData.characteristics[0].value.toFixed(2)}`);
+    });
+
+    test('should create a message from the Service object response format', () => {
+        const serviceResponse: CalculatedMsgram = {
+            analysis: 42043,
+            release: 16,
+            is_partial: false,
+            missing_inputs: [],
+            characteristics: [
+                { id: 1, characteristic_id: 2, key: 'reliability', value: 0.938, created_at: '2026-11-28T20:00:00Z' },
+                { id: 2, characteristic_id: 3, key: 'maintainability', value: 0.865, created_at: '2026-11-28T20:00:00Z' },
+            ],
+            tsqmi: { id: 24261, value: 0.741, created_at: '2026-11-28T20:00:00Z' },
+        };
+
+        const githubComment = new GithubComment();
+        const result = githubComment.createMessage(serviceResponse);
+
+        expect(result).toContain('## MeasureSoftGram Analysis Results');
+        expect(result).toContain('0.74');
+        expect(result).toContain('* **reliability**: 0.94');
+        expect(result).toContain('* **maintainability**: 0.86');
+    });
+
+    test('should fall back to characteristic_id when key is missing and N/A when tsqmi is missing', () => {
+        const serviceResponse = {
+            characteristics: [
+                { id: 10, characteristic_id: 2, value: 0.5 },
+                { id: 11, value: 0.75 },
+            ],
+            tsqmi: [],
+        } as CalculatedMsgram;
+
+        const githubComment = new GithubComment();
+        const result = githubComment.createMessage(serviceResponse);
+
+        expect(result).toContain('N/A');
+        expect(result).toContain('* **characteristic_2**: 0.50');
+        expect(result).toContain('* **characteristic_11**: 0.75');
+    });
+
+    test('should throw an error when calculation result is empty', () => {
+        const githubComment = new GithubComment();
+        expect(() => githubComment.createMessage([])).toThrow('Invalid MeasureSoftGram calculation result.');
     });
 
 });
