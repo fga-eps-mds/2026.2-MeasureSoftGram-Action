@@ -12,6 +12,7 @@ O MeasureSoftGram é uma ferramenta robusta para gestão e avaliação de qualid
 
 ## Documentação
 
+- [Manual de instalação e uso (2026.2)](https://fga-eps-mds.github.io/2026.2-MeasureSoftGram-DOC/docs/produto/manual-instalacao/) — passo a passo para o usuário final (GitHub Action e componente GitLab CI/CD em [`templates/measure.yml`](./templates/measure.yml))
 - [Documentação do componente](https://fga-eps-mds.github.io/MeasureSoftGram-Docs/docs/componente-action/)
   - Arquitetura e funcionamento do componente
   - Configuração e execução
