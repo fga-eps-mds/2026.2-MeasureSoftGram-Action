@@ -2,14 +2,37 @@ import { Organization, Product, Repository, RequestService, ResponseListReleases
 import { MetricsResponseAPI } from '../sonarqube';
 import { GithubMetricsResponse } from "../github";
 
-export interface CalculatedMsgram {
-    repository: { key: string; value: string }[];
-    version: { key: string; value: string }[];
-    measures: { key: string; value: number }[];
-    subcharacteristics: { key: string; value: number }[];
-    characteristics: { key: string; value: number }[];
-    tsqmi: { key: string; value: number }[];
+export interface CalculatedCharacteristicItem {
+    id?: number;
+    characteristic_id?: number;
+    key?: string;
+    value: number;
+    created_at?: string;
 }
+
+export interface CalculatedTsqmiItem {
+    id?: number;
+    key?: string;
+    value: number;
+    created_at?: string;
+}
+
+export interface CalculatedMsgram {
+    analysis?: number;
+    release?: number | null;
+    is_partial?: boolean;
+    missing_inputs?: string[];
+    warning?: string;
+    repository?: { key: string; value: string }[];
+    version?: { key: string; value: string }[];
+    metrics?: unknown[];
+    measures?: { key?: string; value: number }[];
+    subcharacteristics?: { key?: string; value: number }[];
+    characteristics: CalculatedCharacteristicItem[];
+    tsqmi: CalculatedTsqmiItem | CalculatedTsqmiItem[];
+}
+
+export type CalculatedMsgramResult = CalculatedMsgram | CalculatedMsgram[];
 
 interface MathModelRequest {
     github: GithubMetricsResponse, 

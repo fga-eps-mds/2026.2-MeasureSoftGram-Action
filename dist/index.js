@@ -16858,16 +16858,30 @@ Object.defineProperty(exports, "__esModule", ({ value: true }));
 const github = __importStar(__nccwpck_require__(5438));
 class GithubComment {
     createMessage(result) {
+        var _a;
+        const entry = Array.isArray(result) ? result[0] : result;
+        if (!entry) {
+            throw new Error('Invalid MeasureSoftGram calculation result.');
+        }
+        const tsqmiItem = Array.isArray(entry.tsqmi) ? entry.tsqmi[0] : entry.tsqmi;
+        const tsqmiValue = typeof (tsqmiItem === null || tsqmiItem === void 0 ? void 0 : tsqmiItem.value) === 'number' ? tsqmiItem.value.toFixed(2) : 'N/A';
+        const characteristicsLines = ((_a = entry.characteristics) !== null && _a !== void 0 ? _a : [])
+            .map((characteristic) => {
+            var _a, _b, _c;
+            const label = (_a = characteristic.key) !== null && _a !== void 0 ? _a : `characteristic_${(_c = (_b = characteristic.characteristic_id) !== null && _b !== void 0 ? _b : characteristic.id) !== null && _c !== void 0 ? _c : 'unknown'}`;
+            return `* **${label}**: ${characteristic.value.toFixed(2)}`;
+        })
+            .join('\n');
         const message = `
       ## MeasureSoftGram Analysis Results
   
       ### TSQMI Values
   
-      ${result[0].tsqmi[0].value.toFixed(2)}
+      ${tsqmiValue}
   
       ### Characteristics Values
   
-      ${result[0].characteristics.map((characteristic) => `* **${characteristic.key}**: ${characteristic.value.toFixed(2)}`).join('\n')}
+      ${characteristicsLines}
   
       ###`.trim().replace(/^\s+/gm, '');
         return message;
