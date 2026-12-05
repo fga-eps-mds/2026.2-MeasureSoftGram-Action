@@ -3,7 +3,7 @@ import axios, { AxiosInstance, AxiosResponse } from 'axios'
 import { GithubMetricsResponse } from './github'
 import GithubComment from './github/github-comment'
 import { RequestService } from './service/request-service'
-import Service, { CalculatedMsgram } from './service/service'
+import Service, { CalculatedMsgramResult } from './service/service'
 import Sonarqube, { MetricsResponseAPI } from './sonarqube'
 
 /*
@@ -242,7 +242,7 @@ export async function run(env: Env = process.env): Promise<void> {
       console.log('Coleta de métricas do GitLab desativada (COLLECT_GITLAB_METRICS=false)')
     }
 
-    const result: CalculatedMsgram[] = await service.calculateResults(
+    const result: CalculatedMsgramResult = await service.calculateResults(
       requestService,
       sonarMetrics,
       processMetrics,
